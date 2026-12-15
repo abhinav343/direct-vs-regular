@@ -240,7 +240,7 @@ async function main() {
   const eq10 = sip("Equity", 10), eq = cls("Equity"), debt = cls("Debt");
   const heroes = [
     eq10 && { num: inr(eq10.median_shortfall), lbl: "less in the regular plan after a 10-year, ₹10,000-a-month SIP in the median equity fund",
-      ctx: `${lakh(eq10.median_value_regular)} vs ${lakh(eq10.median_value_direct)} · ${eq10.median_shortfall_pct.toFixed(1)}% of the corpus` },
+      ctx: `on ${lakh(eq10.invested)} invested · ${eq10.median_shortfall_pct.toFixed(1)}% of the direct plan's value · ${eq10.funds} funds` },
     eq && { num: pp(eq.median_gap_pp), lbl: "a year: how far the median equity fund's regular plan trails its direct plan",
       ctx: `middle half of funds: ${eq.p25_gap_pp.toFixed(2)} to ${eq.p75_gap_pp.toFixed(2)} pp · ${eq.funds} funds` },
     debt && { num: pp(debt.median_gap_pp), lbl: "a year for the median debt fund, where returns are smaller to begin with",
