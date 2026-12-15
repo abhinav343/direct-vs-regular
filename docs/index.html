@@ -4,147 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Direct vs Regular: what the commission costs Indian fund investors</title>
-<meta name="description" content="Every Indian mutual fund comes in two plans with the same holdings. This dashboard measures, from AMFI month-end NAVs since 2013, how much the regular plan's distributor commission costs.">
+<meta name="description" content="Every Indian mutual fund comes in two plans that own the same shares. From AMFI prices for 1,129 funds since 2013: what the regular plan's distributor commission costs.">
+<meta name="theme-color" content="#ff4a1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<header class="wrap top">
-  <p class="eyebrow">Indian mutual funds &middot; AMFI data <span id="span-months"></span></p>
-  <h1>Direct vs Regular</h1>
-  <p class="lede">Every Indian mutual fund is sold in two versions that hold exactly the same
-  portfolio. The <b class="k-regular">regular plan</b> is bought through a distributor and its
-  fee includes their commission; the <b class="k-direct">direct plan</b> is bought from the fund
-  house and does not. Because the holdings are identical, the gap between their returns is the
-  price of that commission. This page measures it for <span id="n-funds">every paired fund</span>.</p>
+
+<header class="mast">
+  <nav class="bar wrap">
+    <a class="mark" href="#top">Direct <em>vs</em> Regular</a>
+    <span class="bar-links"><a href="#check">Check your fund</a><a href="https://github.com/abhinav343/direct-vs-regular">Data &amp; SQL</a></span>
+  </nav>
+  <div class="wrap mast-body" id="top">
+    <h1>
+      <span class="h-line">Same fund.</span>
+      <span class="h-line">Same shares.</span>
+      <span class="h-line h-num"><span id="h-num">Less money.</span></span>
+    </h1>
+    <p class="deck" id="deck">Every Indian mutual fund is sold in two versions that own exactly the
+    same shares. One of them pays your distributor a commission every year, out of your returns.</p>
+    <p class="byline">Abhinav Gupta &middot; <span id="byline-data">AMFI prices</span></p>
+  </div>
 </header>
 
-<main class="wrap">
-  <section class="heroes" id="heroes" aria-label="Headline numbers"></section>
+<section class="duo wrap" aria-label="The two plans">
+  <div class="plan plan-d">
+    <h2>Direct plan</h2>
+    <p>Bought straight from the fund house, on its website or an app.</p>
+    <p class="fee">Fee = running the fund</p>
+  </div>
+  <div class="vs" id="vs-badge"><span>+?</span><small>a year</small></div>
+  <div class="plan plan-r">
+    <h2>Regular plan</h2>
+    <p>Bought through a distributor, bank or broker.</p>
+    <p class="fee">Fee = running the fund <b>+ their commission</b></p>
+  </div>
+  <p class="duo-note">Same manager, same portfolio, same day's prices. So any gap in returns
+  between the two is the commission, and nothing else. That makes it measurable.</p>
+</section>
 
-  <section class="card" id="sec-sip">
-    <div class="card-head">
-      <div>
-        <h2>What &#8377;10,000 a month became</h2>
-        <p class="sub">A monthly SIP in the typical (median) fund of each kind, bought at month-end
-        prices, until <span class="last-month"></span>.</p>
-      </div>
-      <div class="controls" role="group" aria-label="Chart filters">
-        <div class="seg" id="sip-class" role="radiogroup" aria-label="Kind of fund"></div>
-        <div class="seg" id="sip-horizon" role="radiogroup" aria-label="Horizon"></div>
-      </div>
-    </div>
-    <div class="chart" id="sip-chart"></div>
-    <p class="note" id="sip-note"></p>
-    <details class="table-view"><summary>Show as table</summary><div id="sip-table"></div></details>
-  </section>
+<section class="story wrap" id="sip">
+  <div class="story-head">
+    <p class="kicker">1 &middot; The cost</p>
+    <h2>Watch the commission compound</h2>
+    <p class="lead">Put &#8377;10,000 a month into the typical fund through each plan, buying at
+    every month-end price. The orange wedge is what the regular plan's commission took.</p>
+  </div>
+  <div class="controls" role="group" aria-label="Chart filters">
+    <div class="chips" id="sip-class" role="radiogroup" aria-label="Kind of fund"></div>
+    <div class="chips" id="sip-horizon" role="radiogroup" aria-label="Horizon"></div>
+  </div>
+  <div class="chart" id="sip-chart"></div>
+  <div class="strip" id="sip-strip"></div>
+  <p class="fine" id="sip-note"></p>
+  <details class="table-view"><summary>Show the numbers</summary><div id="sip-table"></div></details>
+</section>
 
-  <section class="card" id="sec-class">
-    <div class="card-head">
-      <div>
-        <h2>The yearly gap, by kind of fund</h2>
-        <p class="sub">Direct-plan return minus regular-plan return, in percentage points a year,
-        over each fund's paired history (from January 2013, or from launch if later; at least 3 years). Dot: median fund. Bar: the middle half of funds.</p>
-      </div>
-    </div>
-    <div class="chart" id="class-chart"></div>
-    <details class="table-view"><summary>Show as table</summary><div id="class-table"></div></details>
-  </section>
+<section class="story wrap" id="where">
+  <div class="story-head">
+    <p class="kicker">2 &middot; Where</p>
+    <h2>Active funds cost most. Index and debt, least.</h2>
+    <p class="lead">The yearly gap between the two plans, in percentage points, over each fund's
+    history (from January 2013 or launch, at least three years). Dot: the median fund.
+    Bar: the middle half of funds.</p>
+  </div>
+  <div class="chart" id="class-chart"></div>
+  <details class="table-view"><summary>Show the numbers</summary><div id="class-table"></div></details>
 
-  <section class="card" id="sec-sub">
-    <div class="card-head">
-      <div>
-        <h2>Which fund categories cost most</h2>
-        <p class="sub">Median yearly gap per SEBI category (categories with at least 5 funds).</p>
-      </div>
-      <div class="controls"><div class="seg" id="sub-class" role="radiogroup" aria-label="Kind of fund"></div></div>
-    </div>
-    <div class="chart" id="sub-chart"></div>
-    <details class="table-view"><summary>Show as table</summary><div id="sub-table"></div></details>
-  </section>
+  <div class="story-head sub-head">
+    <h3>By SEBI category</h3>
+    <div class="chips" id="sub-class" role="radiogroup" aria-label="Kind of fund"></div>
+  </div>
+  <div class="chart" id="sub-chart"></div>
+  <details class="table-view"><summary>Show the numbers</summary><div id="sub-table"></div></details>
+</section>
 
-  <section class="card" id="sec-roll">
-    <div class="card-head">
-      <div>
-        <h2>Has the gap changed over time?</h2>
-        <p class="sub">Median gap over trailing three-year windows, month by month. The set of funds grows as
-        newer funds reach three years of prices, so part of any trend is a change in which funds are counted.</p>
-      </div>
-    </div>
-    <div class="chart" id="roll-chart"></div>
-    <p class="note" id="roll-note"></p>
-    <details class="table-view"><summary>Show as table</summary><div id="roll-table"></div></details>
-  </section>
+<section class="story wrap" id="time">
+  <div class="story-head">
+    <p class="kicker">3 &middot; Over time</p>
+    <h2>Equity got dearer. Debt, a little cheaper.</h2>
+    <p class="lead">Median gap over trailing three-year windows. The set of funds grows as newer
+    funds reach three years of prices, so part of any trend is a change in which funds are counted.</p>
+  </div>
+  <div class="chart" id="roll-chart"></div>
+  <p class="fine" id="roll-note"></p>
+  <details class="table-view"><summary>Show the numbers</summary><div id="roll-table"></div></details>
+</section>
 
-  <section class="card" id="sec-amc">
-    <div class="card-head">
-      <div>
-        <h2>Fund houses</h2>
-        <p class="sub">Median yearly gap of each fund house's funds (houses with at least 5 analysed
-        funds of that kind). A larger gap means a larger commission built into the regular plan.</p>
-      </div>
-      <div class="controls"><div class="seg" id="amc-class" role="radiogroup" aria-label="Kind of fund"></div></div>
+<section class="league" id="houses">
+  <div class="wrap">
+    <div class="story-head">
+      <p class="kicker">4 &middot; Who</p>
+      <h2>The fund-house league table</h2>
+      <p class="lead">Median yearly gap of each fund house's funds, for houses with at least five
+      analysed funds of that kind. Higher means more commission built into the regular plan.</p>
+      <div class="chips chips-dark" id="amc-class" role="radiogroup" aria-label="Kind of fund"></div>
     </div>
-    <div id="amc-table" class="scroll-table"></div>
-  </section>
+    <div id="amc-table" class="league-table"></div>
+  </div>
+</section>
 
-  <section class="card" id="sec-lookup">
-    <div class="card-head">
-      <div>
-        <h2>Look up a fund</h2>
-        <p class="sub">Type part of a fund's or fund house's name.</p>
-      </div>
-    </div>
+<section class="check" id="check">
+  <div class="wrap">
+    <p class="kicker">5 &middot; Yours</p>
+    <h2>Check your fund</h2>
+    <p class="lead">Type part of a fund's or fund house's name.</p>
     <div class="lookup">
-      <input id="q" type="search" placeholder="e.g. Parag Parikh Flexi Cap" autocomplete="off" aria-label="Search funds">
+      <input id="q" type="search" placeholder="Parag Parikh Flexi Cap" autocomplete="off" aria-label="Search funds">
       <ul id="results" role="listbox"></ul>
     </div>
     <div id="fund-card"></div>
-  </section>
+  </div>
+</section>
 
-  <section class="card prose" id="sec-method">
-    <h2>How this was made, and its limits</h2>
-    <ol class="method">
-      <li><b>Data.</b> The Association of Mutual Funds in India (AMFI) publishes every scheme's
-      NAV each day. The pipeline downloads AMFI's current scheme list and, for every month since
-      January 2013 (when direct plans began), the last week of NAVs, keeping each scheme's last
-      price of the month.</li>
-      <li><b>Pairing.</b> A direct plan is matched to its regular twin when the fund house lists
-      exactly one plain-growth direct plan and one plain-growth regular plan under the same scheme
-      name. IDCW (dividend) options, unclaimed-amount plans, institutional and retail legacy plans
-      and ETFs are left out.</li>
-      <li><b>Quality screen.</b> The ratio of the two NAVs can only drift slowly. A pair whose ratio
-      jumps more than 5% in a month (a mistyped NAV, a split booked in one plan) is set aside, as
-      is any pair with a missing month.</li>
-      <li><b>Measures.</b> Annualised return of each plan over the pair's common history (3 years
-      minimum), rolling 1, 3 and 5-year returns, and a &#8377;10,000 monthly SIP over 5 and 10 years.</li>
-    </ol>
-    <div id="coverage"></div>
-    <h3>Limits</h3>
-    <ul>
-      <li><b>Survivorship.</b> Pairs come from today's scheme list, so funds that closed or merged
-      before now are missing. This affects returns more than the gap, since both plans of a
-      closed fund disappear together.</li>
-      <li><b>Month-end prices.</b> Real SIPs buy on a chosen date; month-end prices shift values a
-      little but not the direct-regular difference.</li>
-      <li><b>No taxes, exit loads or advice value.</b> A distributor may give advice worth its
-      cost to some investors. This measures the cost, not whether it was worth paying.</li>
-      <li><b>Not investment advice.</b> Past gaps describe past fees.</li>
-    </ul>
-    <p class="links">Every number on this page comes from the SQL files in the
-    <a href="https://github.com/abhinav343/direct-vs-regular/tree/main/sql">repository</a>,
-    run in DuckDB. Data: <a href="https://www.amfiindia.com/net-asset-value">AMFI NAV data</a>.</p>
-  </section>
-</main>
-
-<footer class="wrap foot">
-  <span>Abhinav Gupta &middot; <a href="https://abhinav343.github.io">abhinav343.github.io</a></span>
-  <span>Data to <span class="last-month"></span></span>
+<footer class="method wrap" id="method">
+  <h2>How this was made</h2>
+  <div class="cols">
+    <div>
+      <p><b>Data.</b> The Association of Mutual Funds in India (AMFI) publishes every scheme's
+      price (NAV) each day. For every month since January 2013, when direct plans began, the
+      pipeline takes each scheme's last price of the month.</p>
+      <p><b>Pairing.</b> A direct plan is matched to its regular twin when the fund house lists
+      exactly one plain-growth plan of each under the same name. Dividend (IDCW) options,
+      unclaimed-amount plans, legacy plans and ETFs are left out.</p>
+      <p><b>Quality.</b> The ratio of the two prices can only drift slowly. Pairs whose ratio
+      jumps more than 5% in a month, or that miss a month, are set aside.</p>
+      <div id="coverage"></div>
+    </div>
+    <div>
+      <p><b>Survivorship.</b> Pairs come from today's scheme list, so funds that closed earlier
+      are missing. Both plans vanish together, so this affects returns more than the gap.</p>
+      <p><b>Month-end prices.</b> A real SIP date shifts values slightly but not the
+      direct-regular difference.</p>
+      <p><b>Cost, not value.</b> A distributor's advice may be worth its price to some investors.
+      This measures the price. Not investment advice.</p>
+      <p>Every number here comes from the SQL in the
+      <a href="https://github.com/abhinav343/direct-vs-regular/tree/main/sql">repository</a>, run in
+      DuckDB. Prices from <a href="https://www.amfiindia.com/net-asset-value">AMFI</a>.</p>
+    </div>
+  </div>
+  <p class="sign"><a href="https://abhinav343.github.io">Abhinav Gupta</a> &middot; data to <span class="last-month"></span></p>
 </footer>
 
 <div id="tip" class="tip" role="tooltip" hidden></div>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
